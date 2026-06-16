@@ -55,20 +55,20 @@ if "📋 画像" in phase:
     col1, col2 = st.columns(2)
 
     with col1:
-        name = st.text_input("姓名", "Yiwei Xu")
+        name = st.text_input("姓名", "Researcher")
         career = st.selectbox(
             "职业阶段",
             [s.value for s in CareerStage],
             index=2,  # phd_mid
         )
-        institution = st.text_input("机构", "University of Macau & Songshan Lake Materials Lab")
-        lab = st.text_input("实验室/课题组", "IAPME")
+        institution = st.text_input("机构", "University / Research Institute")
+        lab = st.text_input("实验室/课题组", "Lab name")
 
     with col2:
-        academic_id = st.text_input("学术身份", "AI4S + carbon dots + multi-agent systems")
-        post_phd = st.text_input("博士毕业后目标", "创业 (YC) 或 博后 (顶校)")
-        desired_id = st.text_input("希望被记住为", "用AI agent重新定义科研方式的人")
-        hours = st.slider("每周可用时间", 10, 80, 50)
+        academic_id = st.text_input("学术身份", "AI + Domain Science + Multi-Agent Systems")
+        post_phd = st.text_input("博士毕业后目标", "Postdoc / Industry / Startup")
+        desired_id = st.text_input("希望被记住为", "Redefining research with AI agents")
+        hours = st.slider("每周可用时间", 10, 80, 40)
 
     st.markdown("---")
     st.subheader("技术能力")
@@ -76,12 +76,12 @@ if "📋 画像" in phase:
     skill_cols = st.columns(3)
     skills_data = []
     default_skills = [
-        ("MD simulation (GROMACS)", 8, 3),
+        ("Molecular Dynamics (GROMACS)", 8, 3),
         ("Machine Learning (PyTorch)", 8, 5),
         ("AI Agent Architecture", 9, 2),
         ("Scientific Python", 8, 6),
         ("Literature Mining", 7, 2),
-        ("Carbon Dot Chemistry", 6, 2),
+        ("Domain Science", 6, 2),
     ]
     for i, (sname, prof, yrs) in enumerate(default_skills):
         with skill_cols[i % 3]:
@@ -91,8 +91,8 @@ if "📋 画像" in phase:
     st.subheader("发表记录")
 
     pub_data = [
-        ("待发表 (CD Foundation Model)", "—", 2026, 0, True),
-        ("待发表 (膜-肽MD加速)", "—", 2026, True),
+        ("Manuscript A (Foundation Model)", "—", 2026, 0, True),
+        ("Manuscript B (MD Acceleration)", "—", 2026, True),
     ]
     pub_df = {"标题": [], "期刊": [], "年份": [], "引用": [], "一作": []}
     for title, journal, year, citations, first in pub_data:
@@ -109,19 +109,19 @@ if "📋 画像" in phase:
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown("**设备/数据**")
-        st.markdown("- Mac (本地) + 服务器 (训练)")
-        st.markdown("- MD轨迹数据 (1.2GB)")
-        st.markdown("- Nano-Tumor DB (534条)")
+        st.markdown("- Local workstation + remote server")
+        st.markdown("- MD trajectory dataset")
+        st.markdown("- Domain-specific database")
     with c2:
         st.markdown("**合作者**")
-        st.markdown("- 曲松楠 (澳大, 碳点)")
-        st.markdown("- 元冰 (松山湖, LNP/mRNA)")
-        st.markdown("- 杨恺 (浙师大, MD)")
+        st.markdown("- Collaborator A (Domain Expert)")
+        st.markdown("- Collaborator B (Methods)")
+        st.markdown("- Collaborator C (Theory)")
     with c3:
         st.markdown("**约束**")
-        st.markdown("- 毕业要求: 2篇顶刊")
-        st.markdown("- 导师偏好: 偏计算")
-        st.markdown("- 经费: 待确认")
+        st.markdown("- Graduation: 2 top-journal papers")
+        st.markdown("- Advisor preference: computational")
+        st.markdown("- Funding: TBD")
 
     if st.button("📋 保存画像", type="primary"):
         st.success("画像已保存（模拟）")
@@ -239,7 +239,7 @@ elif "🎯 Niche" in phase:
     st.markdown('*「哪个空白是我能赢的」—— 多维度评分 + 风险调整*')
 
     niches_data = [
-        {"name": "膜-肽MD加速框架", "novelty": 9, "feasibility": 8, "impact": 7, "exclusivity": 9, "competition": 8, "extensibility": 7, "funding": 6, "risk_adj": "85", "gap": "method_gap", "why": "MD+ML双重能力 + 杨老师合作 + 数据独占"},
+        {"name": "MD Acceleration Framework", "novelty": 9, "feasibility": 8, "impact": 7, "exclusivity": 9, "competition": 8, "extensibility": 7, "funding": 6, "risk_adj": "85", "gap": "method_gap", "why": "MD+ML dual expertise + theory collaborator + unique dataset"},
         {"name": "CD Foundation Model", "novelty": 8, "feasibility": 7, "impact": 9, "exclusivity": 7, "competition": 6, "extensibility": 8, "funding": 7, "risk_adj": "80", "gap": "data_gap", "why": "CD领域知识 + Unsloth训练能力 + 数据库"},
         {"name": "Autonomous Research Agent (学术版)", "novelty": 8, "feasibility": 8, "impact": 9, "exclusivity": 6, "competition": 5, "extensibility": 9, "funding": 8, "risk_adj": "78", "gap": "application_gap", "why": "Agent架构能力 + 学术场景深度理解"},
         {"name": "Self-improving Agent for Science", "novelty": 9, "feasibility": 6, "impact": 10, "exclusivity": 5, "competition": 4, "extensibility": 10, "funding": 8, "risk_adj": "75", "gap": "crossover_gap", "why": "AI全栈能力 + 科学场景"},
@@ -270,11 +270,11 @@ elif "🎯 Niche" in phase:
 
     with col_a:
         st.markdown("**为什么是你**")
-        st.markdown("- ✅ MD + ML 双重能力（稀缺组合）")
-        st.markdown("- ✅ 杨老师合作 + 物理约束框架")
-        st.markdown("- ✅ 数据独占（已有1.2GB轨迹）")
-        st.markdown("- ✅ 低竞争（计算MD + ML交叉人少）")
-        st.markdown("- ✅ 论文目标清晰（JCTC → JCP → 全原子）")
+        st.markdown("- ✅ MD + ML dual expertise (rare combination)")
+        st.markdown("- ✅ Theory collaborator + physics-constrained framework")
+        st.markdown("- ✅ Unique dataset (pre-generated MD trajectories)")
+        st.markdown("- ✅ Low competition (computational MD + ML intersection)")
+        st.markdown("- ✅ Clear publication path")
 
     with col_b:
         st.markdown("**风险压力测试**")
@@ -303,7 +303,7 @@ elif "🛤️ 路线图" in phase:
         ("Week 5-6", "LAM模块实现 + predictiveness验证", "⚪ 待开始"),
         ("Week 7-8", "Dynamics + PolicyNet联调", "⚪ 待开始"),
         ("Week 9-10", "端到端测试 + 基准对比", "⚪ 待开始"),
-        ("Week 11-12", "初稿 + 杨老师审核", "⚪ 待开始"),
+        ("Week 11-12", "Draft manuscript + collaborator review", "⚪ 待开始"),
         ("Week 13", "🏆 投稿 JCTC/JCP", "⚪ 待开始"),
     ]
 
@@ -346,7 +346,7 @@ elif "🛤️ 路线图" in phase:
         st.caption("预案: 监控arXiv → 差异化 → 必要时切换到CD FM")
     with risk_cols[2]:
         st.warning("合作延迟 (25%)")
-        st.caption("预案: 杨老师远程review → 异步推进")
+        st.caption("预案: Async collaborator review → push forward independently")
 
     st.markdown("---")
     st.info("🔄 **下次战略 Review**: 2026年7月15日，或竞争者发表相关工作时立即触发。")
@@ -362,11 +362,11 @@ elif "📊 完整报告" in phase:
     st.markdown("---")
 
     st.markdown("## 📋 研究者画像")
-    st.markdown("**Yiwei Xu** | phd_mid | University of Macau & Songshan Lake Materials Lab")
-    st.markdown("- 学术身份: AI4S + carbon dots + multi-agent systems")
+    st.markdown("**Researcher** | phd_mid | University / Research Institute")
+    st.markdown("- 学术身份: AI + Domain Science + Multi-Agent Systems")
     st.markdown("- 核心技能: AI Agent Architecture (9/10), MD simulation (8/10), ML/PyTorch (8/10)")
-    st.markdown("- 长期目标: 创业 (YC) 或顶校博后")
-    st.markdown("- 约束: 2篇顶刊毕业 | 偏计算 | 松山湖+澳大双基地")
+    st.markdown("- 长期目标: Postdoc / Industry / Startup")
+    st.markdown("- 约束: 2 top-journal papers | computational focus | dual-site")
 
     st.markdown("---")
     st.markdown("## 🗺️ 领域格局: AI4S + CD + Agent")
@@ -405,13 +405,13 @@ elif "📊 完整报告" in phase:
     """)
 
     st.markdown("---")
-    st.markdown("## 🥇 推荐: 膜-肽MD加速框架")
+    st.markdown("## 🥇 推荐: Cross-Scale MD Acceleration Framework")
 
-    st.markdown("**为什么是你**: MD + ML 双重能力稀缺 | 杨老师合作 + 物理约束框架 | 数据独占 | 低竞争")
-    st.markdown("**风险**: 最坏→技术报告(JCTC) | 中等→JCP | 最好→Nature Comp Sci")
-    st.markdown("**备份**: CD Foundation Model — 如果MD加速遇到blocker立即切换")
+    st.markdown("**Why you**: MD + ML dual expertise (rare) | physics-constrained framework | unique data | low competition")
+    st.markdown("**Risk**: Worst → technical report | Mid → field journal | Best → high-impact")
+    st.markdown("**Backup**: Foundation Model direction — switch if acceleration hits a blocker")
 
-    st.success("🎯 核心判断: 你不需要追最热的方向。你是少数同时懂MD和ML的人——这个交叉点就是你的护城河。")
+    st.success("🎯 Core insight: Don't chase the hottest field. Your unique intersection is your moat.")
 
     st.download_button(
         "📥 下载完整报告 (Markdown)",
